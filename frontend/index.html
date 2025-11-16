@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Browser Viewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .status.connected {
+      background: #22c55e;
+      color: white;
+    }
+
+    .status.disconnected {
+      background: #ef4444;
+      color: white;
+    }
+
+    .status.connecting {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .canvas-container {
+      position: relative;
+      border: 2px solid #333;
+      background: #000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    canvas {
+      display: block;
+      cursor: default;
+    }
+
+    .focus-indicator {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      background: rgba(59, 130, 246, 0.9);
+      color: white;
+      border-radius: 4px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .focus-indicator.visible {
+      opacity: 1;
+    }
+
+    .info {
+      margin-top: 20px;
+      padding: 16px;
+      background: #262626;
+      border-radius: 4px;
+      max-width: 600px;
+    }
+
+    .info h3 {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #a3a3a3;
+    }
+
+    .info p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #737373;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Remote Browser Viewer</h1>
+    <div id="status" class="status connecting">Connecting...</div>
+    <div style="margin-top: 10px; font-size: 14px; color: #888;">
+      <div><span id="fpsCounter">Received: -- FPS</span> | <span id="bandwidth">Bandwidth: -- KB/s</span></div>
+      <div style="margin-top: 5px; font-size: 12px; color: #666;">
+        <span id="frameCount">Total frames: 0</span> |
+        <span>Open browser console to see true display FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-container">
+    <canvas id="viewport" width="1280" height="720"></canvas>
+    <div id="focusIndicator" class="focus-indicator">Keyboard Active</div>
+  </div>
+
+  <div class="info">
+    <h3>Instructions</h3>
+    <p>
+      Click on the canvas to interact with the remote browser.
+      The canvas will capture mouse clicks, movements, scrolling, and keyboard input.
+      Click outside the canvas to release keyboard focus.
+    </p>
+  </div>
+
+  <script src="viewer.js"></script>
+</body>
+</html>
